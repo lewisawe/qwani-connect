@@ -112,33 +112,9 @@ export default async function Home() {
 
       {/* Footer */}
       <footer className="bg-foreground text-white py-12 px-4">
-        <div className="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8">
-          <div className="col-span-2 md:col-span-1">
-            <Image src="/logo-white.png" alt="Qwani" width={120} height={40} />
-          </div>
-          <div>
-            <h4 className="font-semibold text-lg mb-2">Quick Links</h4>
-            <div className="flex flex-col gap-1">
-              <Link href="/" className="hover:text-primary transition">Home</Link>
-              <Link href="/events" className="hover:text-primary transition">Events</Link>
-              <Link href="/submit" className="hover:text-primary transition">Submit Work</Link>
-            </div>
-          </div>
-          <div>
-            <h4 className="font-semibold text-lg mb-2">Socials</h4>
-            <div className="flex flex-col gap-1">
-              <a href="https://x.com/qwanibok" target="_blank" rel="noopener" className="hover:text-primary transition">Twitter</a>
-              <a href="https://www.instagram.com/qwanibok" target="_blank" rel="noopener" className="hover:text-primary transition">Instagram</a>
-              <a href="https://www.linkedin.com/company/qwani/" target="_blank" rel="noopener" className="hover:text-primary transition">LinkedIn</a>
-            </div>
-          </div>
-          <div>
-            <h4 className="font-semibold text-lg mb-2">Qwani</h4>
-            <a href="https://www.qwani.co.ke" target="_blank" rel="noopener" className="hover:text-primary transition">qwani.co.ke</a>
-          </div>
-        </div>
-        <div className="max-w-6xl mx-auto mt-8 text-sm opacity-70">
-          <p>Built with ❤️ for the Qwani community</p>
+        <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+          <Image src="/logo-white.png" alt="Qwani" width={120} height={40} />
+          <p className="text-sm opacity-70">© {new Date().getFullYear()} Qwani Connect. Built with ❤️ for the Qwani community.</p>
         </div>
       </footer>
     </div>

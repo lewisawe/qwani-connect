@@ -1,106 +1,96 @@
-# Qwani Connect — Building a Community Hub for Nairobi's Young Creatives
+---
+title: "Qwani Connect — A Community Hub for Nairobi's Young Creatives"
+published: true
+tags: devchallenge, nextjs, supabase, community
+---
 
 ## The Community
 
-[Qwani](https://www.qwani.co.ke) is a youth-led creative community based in Nairobi, Kenya. What started as a platform for young writers to get published has grown into something much bigger — a home for artists, musicians, film-makers, illustrators, poets, and anyone who creates.
+[Qwani](https://www.qwani.co.ke) is a youth-led creative community based in Nairobi, Kenya. What started as a platform for young writers to get published has grown into a home for artists, musicians, film-makers, illustrators, poets, and anyone who creates.
 
-Every month, Qwani hosts events that bring people together: hikes through Ngong Hills ("positive suffering," as they call it), sketch tours along Kenyatta Avenue where you learn the history of buildings while drawing them, poetry and letter reading sessions at the American Corner on Moi Avenue, trivia nights, open mics, karaoke, picnics at the Arboretum, and cycling tours through Karura Forest.
+Every month, Qwani hosts events that bring people together in ways that are hard to find anywhere else in the city:
 
-I'm part of this community, and I noticed a gap.
+- 🥾 **Hikes** through Ngong Hills — "positive suffering," as the community calls it. Last Saturday of every month.
+- 🎨 **Sketch Tours** along Kenyatta Avenue — walk, learn the history of iconic buildings like Kipande House and McMillan Library, and sketch the city around you.
+- 📝 **Poetry & Letter Reading Sessions** at the American Corner on Moi Avenue — submit a poem or an unconventional letter, and the group reads and openly critiques it together.
+- 🧠 **Trivia Nights** — board games, Kahoot, and team quizzes. Think you know all 55 African capitals?
+- 🎙️ **Open Mics** — poets, musicians, and spoken-word artists get a stage.
+- 🎤 **Karaoke & Crafts** — sing Sauti Sol with your friends while others learn bead-making and crochet.
+- 🧺 **Picnics** at the Arboretum, **Cycling Tours** through Karura Forest, and **Book Discussions** with author panels.
 
-## The Problem
+I'm part of this community, and I built Qwani Connect for them.
 
-Qwani's events are scattered across Instagram stories, WhatsApp groups, and word of mouth. There's no centralized place to:
+## What I Built
 
-- **Discover upcoming events** and RSVP
-- **Submit written work** (poems, letters, stories) for reading sessions — currently done via email
-- **Stay connected** between events
-- **See who's going** to an event before you commit
-
-The community's energy is incredible in person, but it dissipates between meetups. I wanted to build something that keeps that energy alive.
-
-## The Solution: Qwani Connect
-
-A community platform that serves three core needs:
+**Qwani Connect** is a community platform that solves three real problems I noticed:
 
 ### 1. Event Discovery & RSVP
-Every Qwani event in one place — hikes, sketch tours, poetry sessions, trivia nights, open mics, karaoke, and more. Each event card shows the date, location, description, and a real-time view of **who's going** (avatar initials of people who've RSVP'd). This creates social proof and FOMO — if you see your friends are going, you're more likely to show up.
+Qwani's events are currently scattered across Instagram stories, WhatsApp groups, and word of mouth. Qwani Connect puts every event in one place with RSVP functionality and a real-time **"Who's Going"** feature — you can see avatar initials of people who've RSVP'd, creating social proof and FOMO before you even commit.
 
 ### 2. The Wall — A Live Poetry & Writing Feed
-This is the feature I'm most proud of. After submitting a poem, letter, or story, it appears on a public masonry-layout feed called "The Wall." Community members can browse, filter by type, and heart pieces they love.
+Currently, members submit poems and letters via email before reading sessions. Qwani Connect replaces that with **The Wall** — a live masonry-layout feed where submitted poems, letters, and stories appear instantly for the whole community to read and heart.
 
-The Wall uses **Supabase Realtime** — when someone submits a new piece, it appears instantly for everyone viewing the page. No refresh needed. This turns the app from a static form into a living, breathing community space.
+The Wall uses **Supabase Realtime** — when someone submits a new piece, it appears for everyone without a page refresh. The feed is multilingual, just like the community — English, Swahili, and Sheng all live side by side.
 
 ### 3. 🔥 The Suffering Streak
-Qwani's monthly hikes are legendary. The community jokes about "positive suffering" — bonding through shared physical pain. I leaned into this humor with a gamification feature: the **Suffering Streak**.
+Qwani's monthly hikes are legendary. The community bonds through what they call "positive suffering." I turned this inside joke into a feature: **The Suffering Streak** tracks your consecutive monthly hike attendance with a leaderboard.
 
-Log your monthly hike, and the app tracks your consecutive attendance. Miss a month? Your streak resets. There's a leaderboard showing who has the longest streak, complete with fire emojis that scale with your commitment (🔥 for 1-2 months, 🔥🔥 for 3-5, 🔥🔥🔥 for 6+).
+Miss a month? Your streak resets. The fire emojis scale with your commitment — 🔥 for beginners, 🔥🔥 for regulars, 🔥🔥🔥 for the truly committed. It's gamification that only makes sense if you know this community, and that's exactly the point.
 
-This feature works because it's deeply specific to Qwani's culture. It's not generic gamification — it's an inside joke turned into a feature.
+## Demo
 
-## Tech Stack
+{% cta https://main.d1ledrbyelrj6q.amplifyapp.com/ %}
+Check out the Live Demo
+{% endcta %}
+
+## Code
+
+{% github lewisawe/qwani-connect %}
+
+## How I Built It
+
+### Tech Stack
 
 | Layer | Choice | Why |
 |-------|--------|-----|
-| Framework | **Next.js 16** (App Router) | Server components for fast initial load, API routes for backend |
-| Database | **Supabase** (Postgres) | Realtime subscriptions, Row Level Security, instant setup |
-| Styling | **Tailwind CSS** | Rapid iteration, matches Qwani's design system |
-| Font | **Montserrat** | Qwani's actual brand font |
+| Framework | **Next.js 16** (App Router) | Server components for fast initial load, API routes for backend logic |
+| Database | **Supabase** (Postgres + Realtime) | Realtime subscriptions for The Wall and Who's Going, Row Level Security, instant setup |
+| Styling | **Tailwind CSS** | Rapid iteration, matched to Qwani's design system |
+| Font | **Montserrat** | Qwani's actual brand font, pulled from their site |
 | Icons | **Lucide React** | Clean, consistent iconography |
-| Deployment | **Vercel** | Zero-config Next.js hosting |
+| Deployment | **AWS Amplify** | Hosting with CI/CD from GitHub |
 
-### Design Decisions
+### Design Approach
 
 I pulled the design language directly from [qwani.co.ke](https://www.qwani.co.ke):
 
-- **Color**: `hsl(172, 32%, 37%)` — Qwani's teal/green primary
-- **Layout**: Full-screen hero with dark gradient overlay, alternating image+text sections, dark footer
-- **Photography**: Actual Qwani event photos (with permission) — hikes, sketch tours, poetry sessions, community gatherings
-- **Typography**: Montserrat, matching their site exactly
-- **Tone**: Casual, warm, and a little cheeky — just like the community itself
+- **Primary color**: `hsl(172, 32%, 37%)` — Qwani's teal/green, extracted from their CSS
+- **Layout**: Full-screen hero with dark gradient overlay, alternating image+text sections, dark footer — mirroring their site structure
+- **Photography**: Actual Qwani event photos — hikes, sketch tours, poetry sessions, community gatherings
+- **Tone**: Casual, warm, and a little cheeky — matching the community's voice
 
-### Database Schema
+### Database Design
+
+Four tables with Row Level Security:
 
 ```sql
--- Three core tables with RLS policies
-events    → id, title, description, date, location, category, rsvp_count
-rsvps     → id, event_id, name, email (unique per event+email)
+events      → id, title, description, date, location, category, rsvp_count
+rsvps       → id, event_id, name, email (unique per event+email)
 submissions → id, author_name, title, content, type (poem|letter|story)
-streaks   → id, email, name, hike_count, current_streak, last_hike_month
+streaks     → id, email, name, hike_count, current_streak, last_hike_month
 ```
 
-A trigger automatically increments `rsvp_count` on the events table when a new RSVP is inserted. The streak logic calculates month-over-month continuity server-side to prevent gaming.
+A Postgres trigger auto-increments `rsvp_count` when a new RSVP is inserted. The streak API calculates month-over-month continuity server-side to prevent gaming.
 
 ### Realtime Features
 
 Two features use Supabase Realtime subscriptions:
 
-1. **The Wall** subscribes to `INSERT` events on the `submissions` table — new poems appear instantly
+1. **The Wall** subscribes to `INSERT` events on `submissions` — new poems appear instantly for all viewers
 2. **Who's Going** subscribes to `INSERT` events on `rsvps` filtered by `event_id` — new RSVPs show up live on event cards
 
-## What I Learned
+### What Makes This Different
 
-**Build for the culture, not the feature list.** The Suffering Streak is technically simple — it's just a counter with date logic. But it resonates because it speaks the community's language. "Touch grass" counters and "positive suffering" leaderboards mean nothing to outsiders, but everything to Qwani members.
+The best community tools aren't generic — they speak the community's language. The Suffering Streak is technically just a counter with date logic, but it resonates because it's built on an inside joke. The Wall isn't just a form — it's a living space where Sheng poems sit next to Swahili letters sit next to English stories, exactly like a real Qwani session.
 
-**Realtime changes everything.** The moment a submitted poem appears on The Wall without a page refresh, the app stops feeling like a tool and starts feeling like a place. That's the difference between utility and community.
-
-**Borrow the brand.** Using Qwani's actual colors, fonts, photos, and tone made this feel like a natural extension of their existing presence — not a random side project.
-
-## What's Next
-
-- **Push notifications** for upcoming events (PWA)
-- **Author profiles** with submission history
-- **Event photo galleries** — upload and share memories from each event
-- **Writing prompts** — weekly creative challenges to spark submissions between events
-- **Qwani Mombasa, Eldoret, and Kisumu** — the community has chapters in multiple cities
-
-## Try It
-
-- 🌐 **Live**: [deployed-url]
-- 💻 **Source**: [github-url]
-
----
-
-*Built for the [Weekend Dev Challenge](https://dev.to) — "Build for Your Community"*
-
-*Built with ❤️ for [Qwani](https://www.qwani.co.ke) — where Nairobi's creatives connect.*
+I didn't build a community platform and slap Qwani's logo on it. I studied how they gather, how they talk, what they joke about, and what they need — then built something that could only exist for them.
